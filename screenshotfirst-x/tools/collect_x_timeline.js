@@ -5,14 +5,17 @@
 //   2. Paste this whole file into DevTools > Console and press Enter
 //      (or have Claude inject it). Edit HANDLE / CUTOFF below first if needed.
 //   3. It scrolls the timeline by itself. Progress: window.__xc.status()
-//   4. When done it saves "<handle>-tweets.json" to your Downloads folder.
-//      Then run: py -I download_x_media.py <that json> <output folder>
+//   4. When done it sends the data to tools/x_receiver.py (start that first),
+//      which writes it into dataset/raw/. Then build: py -I tools/build_dataset.py dataset dataset/raw/*.json
+//      Full steps: tools/README.md
 //
 // It only reads what the page shows you. Images are recorded as their
-// original-size URLs (name=orig) on pbs.twimg.com.
+// original-size URLs (name=orig) on pbs.twimg.com. Long posts are cut off on
+// the timeline (truncated: true); tools/README.md covers the full-text pass.
 (() => {
   const HANDLE = (location.pathname.split('/')[1] || 'screenshotfirst').toLowerCase();
   const CUTOFF = new Date('2024-07-15T00:00:00Z');
+  const RECEIVER_PORT = 8765;      // tools/x_receiver.py
   const STEP_MS = 1400;            // wait after each scroll so posts load
   const MAX_STALLS = 40;           // give up after this many scrolls with nothing new
   const SCROLL_STEP = 0.6;         // fraction of a screen per scroll; bigger skips tall posts
@@ -82,19 +85,62 @@
     return [...document.querySelectorAll('button, [role="button"]')].find(b => /^\s*retry\s*$/i.test(b.innerText));
   }
 
-  function save() {
+  function payload() {
     const list = Object.values(xc.tweets)
       .filter(t => new Date(t.date) >= CUTOFF)
-      .sort((a, b) => b.date.localeCompare(a.date));
-    const blob = new Blob([JSON.stringify({ handle: HANDLE, cutoff: CUTOFF.toISOString(),
-      collected: new Date().toISOString(), count: list.length, tweets: list }, null, 2)], { type: 'application/json' });
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .map(t => ({ ...t, kind: t.pinned ? 'pinned' : t.repost ? 'repost' : 'post' }));
+    return { handle: HANDLE, cutoff: CUTOFF.toISOString(), collected: new Date().toISOString(),
+             source: 'profile timeline', count: list.length, tweets: list };
+  }
+
+  // Default: hand the data to tools/x_receiver.py on this computer (no download prompt).
+  // Start the receiver first. This navigates the tab away from X, so it runs last.
+  function save() {
+    const data = payload();
+    console.log(`[xc] sending ${data.count} posts to the local receiver on port ${RECEIVER_PORT}`);
+    location.href = `http://127.0.0.1:${RECEIVER_PORT}/receive#` + encodeURIComponent(JSON.stringify(data));
+  }
+  // Fallback if the receiver isn't running: __xc.download() saves to the Downloads folder instead.
+  function download() {
+    const blob = new Blob([JSON.stringify(payload(), null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = `${HANDLE}-tweets.json`;
     document.body.appendChild(a); a.click(); a.remove();
-    console.log(`[xc] saved ${list.length} posts to Downloads/${HANDLE}-tweets.json`);
   }
   xc.save = save;
+  xc.download = download;
+
+  // Long posts are cut off on the timeline. Open each one inside the app (no
+  // page reload, so collected data survives) and read its full text.
+  async function fullText(t) {
+    history.pushState({}, '', `/${t.author}/status/${t.id}`);
+    dispatchEvent(new PopStateEvent('popstate', { state: {} }));
+    for (let i = 0; i < 40; i++) {
+      await new Promise(s => setTimeout(s, 400));
+      if (!location.pathname.endsWith(t.id)) continue;
+      const head = t.text.slice(0, 40);
+      for (const art of document.querySelectorAll('article[data-testid="tweet"]')) {
+        const el = art.querySelector('[data-testid="tweetText"]');
+        if (!el || art.querySelector('[data-testid="tweet-text-show-more-link"]')) continue;
+        const own = [...art.querySelectorAll('a[href*="/status/"]')]
+          .some(a => (a.getAttribute('href') || '').split('?')[0].endsWith('/status/' + t.id));
+        if (own || (head && el.innerText.startsWith(head))) return el.innerText;
+      }
+    }
+    return null;
+  }
+  async function fillFullText() {
+    const todo = Object.values(xc.tweets).filter(t => t.truncated && new Date(t.date) >= CUTOFF);
+    xc.reason += `; full text for ${todo.length} long posts`;
+    for (const t of todo) {
+      const text = await fullText(t);
+      if (text) { t.text = text; t.truncated = false; }
+      await new Promise(s => setTimeout(s, 700));
+    }
+  }
+  xc.fillFullText = fillFullText;
 
   (async () => {
     while (xc.running) {
@@ -109,6 +155,7 @@
       await new Promise(s => setTimeout(s, STEP_MS));
     }
     grab();
+    await fillFullText();
     xc.running = false; xc.done = true;
     console.log('[xc] finished:', xc.reason, xc.status());
     save();
