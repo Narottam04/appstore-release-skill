@@ -1,0 +1,7 @@
+Sorted all 33 images from [batch-02.txt](file:///D:/android-app-dev/1-APP-CHECKLIST-SKILLS/app-store-screenshots/inspiration/library/_work/run-20261204-1225/batch-02.txt) per [TAXONOMY.md](file:///D:/android-app-dev/1-APP-CHECKLIST-SKILLS/app-store-screenshots/inspiration/library/TAXONOMY.md):
+
+- Inspected all 33 images in `_unique/` and used [hints.csv](file:///D:/android-app-dev/1-APP-CHECKLIST-SKILLS/app-store-screenshots/inspiration/library/_work/run-20261204-1225/hints.csv) as supplementary app-name context where applicable.
+- Wrote 33 rows in batch order to [manifest-02.csv](file:///D:/android-app-dev/1-APP-CHECKLIST-SKILLS/app-store-screenshots/inspiration/library/_work/run-20261204-1225/manifest-02.csv) (`file,primary,also,app,summary`).
+- Copied all 33 files into their `by-audience/<primary>/` folders and `by-audience/<also>/` folders (39 total copies verified, leaving `_unique/` and `_source/` untouched).
+
+DONE 33

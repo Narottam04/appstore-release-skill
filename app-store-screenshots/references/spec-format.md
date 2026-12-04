@@ -44,6 +44,7 @@ See `templates/example/spec.json` for a working example. Paths are relative to t
 | `loupe` | `{x, y, r, size, left, top}` | Centre fractions; `r` is the half-size as a fraction of screenshot width |
 | `testimonial` | `{text, author, stars, top}` | Real reviews only |
 | `mascot`, `mascot_pos` | path, `{left, top, w}` | PNG with transparency |
+| `objects` | list of `{src, left, top, w, rotate?, behind?, shadow?}` | Generated assets (characters, props, stickers) placed anywhere, to break the frame. `left`/`top` are fractions of the slide, `w` is in the same units as `mascot_pos.w`, `rotate` in degrees, `behind: true` puts it behind the device, `shadow` defaults to true |
 | `badge` | string | Small eyebrow at the top |
 | `accent`, `ink`, `font` | | Per-slide overrides |
 

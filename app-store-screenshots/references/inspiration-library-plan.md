@@ -49,10 +49,19 @@ Tools needed: ImageMagick 7 (`magick`), the Windows `py` launcher (or `python3`)
 
 The first run's batches, prompts, CSVs and logs are archived in `_work/run-20261204-initial/`.
 
+## Second batch: The Screenshot First Company's X posts (2026-12-04)
+
+- **Source:** 926 images from @screenshotfirst's posts, Jul 15, 2024 to Dec 3, 2026, collected into the dataset at `../screenshotfirst-x/dataset/` (outside the skill). That folder's `tools/README.md` explains how to refresh it.
+- **Filter, not dump:** the X images mix four kinds: finished sets, before/after comparisons, captures of other apps' current listings (shown for critique), and junk (announcements, charts). So TAXONOMY rule 0 was added: finished sets go to audience folders, comparisons to `before-after`, everything else to `_needs-review`, then `_rejected/`.
+- **Hints:** `ingest --hints ../screenshotfirst-x/dataset/images/metadata.jsonl` gave agy each image's post text, which often names the app. The image still decides.
+- **Ingest:** 926 files became 732 new unique shots. The 194 skipped were frames reused across posts. None matched the Dribbble shots, because X uses different crops of the same sets.
+- **Paged sheets:** with the library about to triple, contact sheets became pages of 20 tiles (`<folder>-1.jpg`, `-2.jpg`...) so they stay readable.
+
 ## How to categorize
 
 The full folder table is in `inspiration/library/TAXONOMY.md`. The rules:
 
+0. **Decide what kind of image it is first.** A finished screenshot set goes to an audience folder. A before → after comparison goes to `before-after` (no also folders, audience in the summary). Anything else goes to `_needs-review`: a capture of an app's current store listing, an announcement, a chart, a logo or a collage.
 1. **Look at the image itself.** Read the captions and the UI. Never guess from the filename.
 2. **Sort by core audience**, meaning who the app is for and what job it does for them. Ignore visual style: a playful-looking finance app is still `finance`.
 3. **One primary folder**: where a store browser would file the app.
@@ -75,7 +84,10 @@ Put the new images (webp, png, jpg) in `inspiration/library/_inbox/`, then run:
 
 ```
 py -I scripts/library.py ingest
+py -I scripts/library.py ingest --hints <file>   # optional: post text per image, as jsonl (file_name,text) or csv (file,hint)
 ```
+
+With `--hints`, each run folder gets a `hints.csv` that the agy prompts point to. Use it when the images come with captions, for example the X dataset's `images/metadata.jsonl`.
 
 This does the following:
 - Compares every new image against `_unique/` and `_rejected/` and skips copies of shots already in the library. The comparison uses 16x12 grayscale thumbnails, so a shot at a different resolution still counts as the same shot. The threshold is 0.045: in the first library, same-shot pairs scored at most 0.028 and different shots at least 0.066.
@@ -118,7 +130,7 @@ py -I scripts/library.py reject <file> [<file> ...]   # moves to _rejected/, rem
 bash scripts/build_contact_sheets.sh
 ```
 
-This rewrites `inspiration/contact-sheets/`: one JPG per non-empty folder (4 columns, filename under each tile, folder name and count on top) and `INDEX.md` (folder table plus each folder's files with app and summary from `manifest.csv`). Empty folders get no sheet.
+This rewrites `inspiration/contact-sheets/`: pages of up to 20 shots per non-empty folder, `<folder>-1.jpg`, `-2.jpg`... (4 columns, filename under each tile, folder name, page and count on top; folders starting with `_` are skipped) and `INDEX.md` (folder table plus each folder's files with app and summary from `manifest.csv`). Empty folders get no sheet.
 
 ### 5. Spot-check
 

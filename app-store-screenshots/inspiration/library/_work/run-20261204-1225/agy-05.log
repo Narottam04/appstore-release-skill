@@ -1,0 +1,6 @@
+Sorted all 33 images from [batch-05.txt](file:///D:/android-app-dev/1-APP-CHECKLIST-SKILLS/app-store-screenshots/inspiration/library/_work/run-20261204-1225/batch-05.txt) according to [TAXONOMY.md](file:///D:/android-app-dev/1-APP-CHECKLIST-SKILLS/app-store-screenshots/inspiration/library/TAXONOMY.md), copied each file from `_unique/` into the matching `by-audience/` folders (35 total copies across primary and `also` folders), and wrote [manifest-05.csv](file:///D:/android-app-dev/1-APP-CHECKLIST-SKILLS/app-store-screenshots/inspiration/library/_work/run-20261204-1225/manifest-05.csv).
+
+- Finished screenshot sets (8): sorted into `productivity` (2), `kids-family` with `also=productivity` (2), `travel-local` (1), `lifestyle-home` (1), `mental-wellness` (1), and `finance` (1).
+- App Store listing captures with `Screenshots` / `iPhone Screenshots` headers (25): routed to `_needs-review` per Rule 0.
+
+DONE 33

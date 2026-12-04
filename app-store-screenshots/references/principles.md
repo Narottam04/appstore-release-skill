@@ -27,7 +27,8 @@ The new direction (made by The Screenshot First Company):
 
 ## Checklist (run before showing the user)
 - [ ] Slide 1 alone tells you what the app is and why you'd want it.
-- [ ] Captions are 3 to 6 words, written as benefits, and readable at about 15% scale.
+- [ ] Every slide traces to the reference board in `brief.md` (or is marked "own"), and the set copies no reference.
+- [ ] Captions are 2 to 6 words, written as benefits, and readable at about 15% scale.
 - [ ] One idea per slide. The UI shown is the part that proves the caption (crop, lift or loupe into it).
 - [ ] Consistent type, caption position, color and background family across the set.
 - [ ] Demo data is realistic, aspirational, and contains no personal data. Clean status bar.
@@ -35,4 +36,4 @@ The new direction (made by The Screenshot First Company):
 - [ ] Brand tone matches the actual audience.
 - [ ] It stands out against competitors' sets in the search results grid.
 - [ ] Exact pixel sizes are exported for every target. iPad set included if the app supports iPad.
-- [ ] Nothing violates store rules: no other platforms' devices on the wrong store, no misleading UI, no price claims that may change.
+- [ ] `store-compliance.md` passes: real UI, sourced proof, Play captions without "#1"/"Free"/"Download", store-correct frames.

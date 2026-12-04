@@ -36,10 +36,15 @@ The scripts read the folder list from the table below (rows formatted `` | `fold
 | `travel-local` | Going places: trips, travel logs, local experiences, booking spots | Trip planner, travel passport, book experiences |
 | `lifestyle-home` | Everyday life and hobbies at home: plants, pets, home, personal care routines | Plant identifier and care |
 | `utilities` | Device and tool apps: alarms, screen mirroring, backup, scanners, VPN, cleaners | Loud alarm, screen mirror to TV, phone backup |
-| `_needs-review` | Not an app screenshot set, or impossible to tell | Logos, single icons |
+| `before-after` | Not an audience: a before → after comparison of one app's store screenshots, in one image. Learn what changed and why it's better | "Before / After" redesigns |
+| `_needs-review` | Not a finished screenshot set: captures of an app's current store listing being critiqued, announcements, charts, logos, collages, or impossible to tell | Logos, election charts, "3000 followers" posts |
 
 ## Rules for sorting
 
+0. **First decide what kind of image it is:**
+   - **Finished screenshot set** (a designed set of store slides for one app): sort it by audience with the rules below.
+   - **Before → after comparison** (the old and new set of the same app in one image, often labeled "Before" / "After"): primary `before-after`, no also folders. Put the app's audience in the summary, e.g. `"audience: finance. ..."`.
+   - **Anything else** (a screenshot of an app's current App Store listing shown for critique, often with a "Screenshots iPhone iPad" header; announcements; charts; logos; memes; collages of many apps): primary `_needs-review`, no also folders. Start the summary with what it is.
 1. Look at the image itself. Decide what the app is and who it is for.
 2. Pick one **primary** folder: the audience a store browser would file this app under.
 3. Add **also** folders only when a second audience is a real, strong fit (an AI language tutor with a character = `education-learning` + `ai-companion`; a party game for friends = `games` + `social-community`). Most shots have 0 or 1 also. Never more than 2.

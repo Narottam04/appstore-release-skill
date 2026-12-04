@@ -23,7 +23,7 @@ Mix one item from each group per set. Keep the same choices across the set, and 
 | Solid brand color | Duolingo green, Headspace orange | Strong brands, playful |
 | Texture | Paper, linen, grain | Journaling, notes |
 
-Sources: your own art, public-domain paintings (Met Open Access, Rijksmuseum, Art Institute of Chicago CC0), Unsplash (check its licence), or generated images in one consistent style.
+Sources: your own art, public-domain paintings (Met Open Access, Rijksmuseum, Art Institute of Chicago CC0), Unsplash (check its licence), or images generated with agy in one consistent style (see `asset-generation.md`).
 
 ## Finishes (`background.finish`, plus `grain`)
 `blur`, `soft`, `mono`, `warm`, `cinematic`, and `grain: true`. These are planned: risograph, halftone, one-bit dither, oil or watercolor restyle, fluted glass. Finishes apply to the background only. **The UI is never restyled.**
@@ -37,6 +37,7 @@ Sources: your own art, public-domain paintings (Met Open Access, Rijksmuseum, Ar
 | Highlight | `==text==` in a caption | A marker highlight on one word (matches the onboarding style) |
 | Accent word | `**text**` in a caption | Brand-color emphasis |
 | Mascot | `mascot` | Character placed near the caption for warmth |
+| Objects | `objects` | Generated characters, props and stickers overlapping the device or the slide edge ("break the frame"), in front or behind |
 | Badge | `badge` | A small uppercase eyebrow, for example "NEW · WIDGETS" |
 | *(planned)* Annotations | | Numbered steps, arrows, outlines (help-center sets) |
 | *(planned)* Focus blur | | One row sharp, the others blurred |

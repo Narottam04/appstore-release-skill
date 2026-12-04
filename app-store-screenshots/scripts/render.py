@@ -153,6 +153,20 @@ def slide_html(s, g, base, W, H, kind):
     if mascot:
         m = s.get("mascot_pos", {"left": 0.70, "top": 0.22, "w": 90})
         extras += f'<img class="mascot" src="{mascot}" style="left:{lw*m["left"]}px;top:{lh*m["top"]}px;width:{m["w"]}px">'
+    # objects: generated assets (characters, props, stickers) placed freely to break the frame.
+    # [{"src": "assets/coin.png", "left": 0.6, "top": 0.5, "w": 120, "rotate": -12, "behind": false, "shadow": true}]
+    behind = ""
+    for o in s.get("objects", []):
+        uri = data_uri(o.get("src"), base)
+        if not uri:
+            continue
+        shadow = "filter:drop-shadow(0 14px 22px rgba(20,22,40,.25));" if o.get("shadow", True) else ""
+        tag = (f'<img class="mascot" src="{uri}" style="left:{lw*o.get("left", 0.5)}px;top:{lh*o.get("top", 0.5)}px;'
+               f'width:{o.get("w", 100)}px;transform:rotate({o.get("rotate", 0)}deg);{shadow}">')
+        if o.get("behind"):
+            behind += tag
+        else:
+            extras += tag
 
     faces = ""
     for f in g.get("font_files", []):  # local fonts: [{"family": "Fraunces", "path": "fonts/Fraunces.ttf", "weight": 500}]
@@ -189,7 +203,7 @@ html,body{{width:{lw}px;height:{lh}px;overflow:hidden}}
 .mascot{{position:absolute}}
 </style></head><body><div class="canvas"><div class="bg"></div>{'<div class="grain"></div>' if grain else ''}
 <div class="cap">{caption}{f'<div class="sub">{sub}</div>' if sub else ''}</div>
-{dev_block}{extras}</div></body></html>"""
+{behind}{dev_block}{extras}</div></body></html>"""
 
 def main():
     ap = argparse.ArgumentParser()

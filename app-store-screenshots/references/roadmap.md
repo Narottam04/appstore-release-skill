@@ -15,7 +15,7 @@ Modeled on what agent-first screenshot studios (Moon Jar) offer, mapped to what 
 | Annotations and redaction | Yes | — | Numbered steps, arrows, blur boxes (for help-center sets) |
 | Help-center, changelog and social sets | Yes | — | Extra targets: 1600×900, 1080×1350, 1200×630 |
 | Recordings and video cuts | Yes | — | Later: simctl recordVideo plus ffmpeg zooms |
-| Inspiration library | Inspiration page | Phase 1 done: 130 shots in audience folders, contact sheets as entry point | Phase 2 per-folder vibe index; grow via the runbook in `inspiration-library-plan.md` (maintenance only) |
+| Inspiration library | Inspiration page | Done: 708 shots in 18 folders (incl. 63 before-after), paged contact sheets, reference-board playbook | Per-folder vibe index; grow via the runbook in `inspiration-library-plan.md` (maintenance only) |
 
 ## Separate skill (planned): website-screenshots
 Use the same renderer and approach for websites: Playwright captures of key pages at desktop and mobile widths, framed in a browser window or phone, for landing pages, Product Hunt, social and docs. Shares `style-catalog.md` and `preferences.md`. Build after the inspiration library.

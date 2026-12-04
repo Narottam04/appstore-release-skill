@@ -1,0 +1,12 @@
+Sorted all 6 shots from [batch-22.txt](file:///D:/android-app-dev/1-APP-CHECKLIST-SKILLS/app-store-screenshots/inspiration/library/_work/run-20261204-1225/batch-22.txt) per [TAXONOMY.md](file:///D:/android-app-dev/1-APP-CHECKLIST-SKILLS/app-store-screenshots/inspiration/library/TAXONOMY.md), copied each from `_unique/` into its target `by-audience/` folder(s), and wrote [manifest-22.csv](file:///D:/android-app-dev/1-APP-CHECKLIST-SKILLS/app-store-screenshots/inspiration/library/_work/run-20261204-1225/manifest-22.csv):
+
+- [2026-11-17_2122630833726963934_1.jpg](file:///D:/android-app-dev/1-APP-CHECKLIST-SKILLS/app-store-screenshots/inspiration/library/_unique/2026-11-17_2122630833726963934_1.jpg) → `entertainment-media` (`Written`)
+- [2026-11-20_2123718001400885567_1.jpg](file:///D:/android-app-dev/1-APP-CHECKLIST-SKILLS/app-store-screenshots/inspiration/library/_unique/2026-11-20_2123718001400885567_1.jpg) → `productivity` (`Ellie`)
+- [2026-11-24_2125167542553735391_1.jpg](file:///D:/android-app-dev/1-APP-CHECKLIST-SKILLS/app-store-screenshots/inspiration/library/_unique/2026-11-24_2125167542553735391_1.jpg) → `mental-wellness` (`Mesmerize`)
+- [2026-11-27_2126254719073218999_1.jpg](file:///D:/android-app-dev/1-APP-CHECKLIST-SKILLS/app-store-screenshots/inspiration/library/_unique/2026-11-27_2126254719073218999_1.jpg) → `productivity` + `mental-wellness` (`Refocus`)
+- [2026-11-30_2127341881210118266_1.jpg](file:///D:/android-app-dev/1-APP-CHECKLIST-SKILLS/app-store-screenshots/inspiration/library/_unique/2026-11-30_2127341881210118266_1.jpg) → `before-after` (`FitDad`)
+- [2026-12-02_2128066660951035936_1.jpg](file:///D:/android-app-dev/1-APP-CHECKLIST-SKILLS/app-store-screenshots/inspiration/library/_unique/2026-12-02_2128066660951035936_1.jpg) → `before-after` (`Victor AI`)
+
+Verified all 6 CSV rows match `batch-22.txt` in order and all 7 file copies exist in `by-audience/`.
+
+DONE 6

@@ -2,11 +2,12 @@
 
 Working folder: `{{LIBRARY}}`
 
-1. Read `TAXONOMY.md` in the working folder. It defines the 18 folders under `by-audience/` and the sorting rules.
+1. Read `TAXONOMY.md` in the working folder. It defines the folders under `by-audience/` and the sorting rules. Rule 0 (what kind of image it is) comes first.
 2. Your batch is the list of filenames in `{{BATCH_FILE}}`. Every file is in `_unique/`.
 3. For EACH file in your batch, one by one:
    - Open and actually look at the image `_unique/<file>`. Never guess from the filename, it is often a random hash and can be misleading. Read the captions and UI in the image.
-   - Decide: the app name if visible (else `unknown`), a one-line summary of what the app does, one primary folder, and 0 to 2 "also" folders (only strong second fits).
+   - If `{{HINTS_FILE}}` exists, it lists the original post text for some files (`file,hint`). Use it only as a hint, for example for the app name. The image decides.
+   - Decide: what kind of image it is (TAXONOMY rule 0), the app name if visible (else `unknown`), a one-line summary, one primary folder, and 0 to 2 "also" folders (only strong second fits, and only for finished screenshot sets).
    - Copy (do not move) `_unique/<file>` into `by-audience/<primary>/` and into each `by-audience/<also>/`.
 4. Write your results to `{{MANIFEST_FILE}}` as CSV with this header, one row per file in your batch, in batch order:
    `file,primary,also,app,summary`

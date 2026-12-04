@@ -1,0 +1,5 @@
+Sorted all 33 shots in [batch-10.txt](file:///D:/android-app-dev/1-APP-CHECKLIST-SKILLS/app-store-screenshots/inspiration/library/_work/run-20261204-1225/batch-10.txt) into `by-audience/` according to [TAXONOMY.md](file:///D:/android-app-dev/1-APP-CHECKLIST-SKILLS/app-store-screenshots/inspiration/library/TAXONOMY.md) and wrote the results to [manifest-10.csv](file:///D:/android-app-dev/1-APP-CHECKLIST-SKILLS/app-store-screenshots/inspiration/library/_work/run-20261204-1225/manifest-10.csv).
+
+- Verified 33 rows in batch order and copied 38 files across primary and secondary `by-audience/` folders without modifying `_unique/` or `_source/`.
+
+DONE 33

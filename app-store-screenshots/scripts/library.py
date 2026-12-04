@@ -4,7 +4,8 @@ agent to categorize, then verify and merge its results.
 Run from the skill folder (app-store-screenshots/) with the Windows `py`
 launcher or python3. Needs ImageMagick 7 (`magick`) on PATH.
 
-  py -I scripts/library.py ingest            # _inbox/ -> _source/ + _unique/, makes a run folder with batches + prompts
+  py -I scripts/library.py ingest [--hints <file>]   # _inbox/ -> _source/ + _unique/, makes a run folder with batches + prompts
+                                             # --hints: jsonl (file_name,text) or csv (file,hint) of post text per image
   py -I scripts/library.py verify <run>      # check the agent's manifests for that run
   py -I scripts/library.py merge <run>       # append the run's rows to manifest.csv
   py -I scripts/library.py check             # whole-library consistency check
@@ -14,6 +15,7 @@ Then rebuild the contact sheets: bash scripts/build_contact_sheets.sh
 Full runbook: references/inspiration-library-plan.md
 """
 import csv
+import json
 import datetime
 import os
 import re
@@ -73,7 +75,21 @@ def clean_name(name):
     return stem + ext.lower()
 
 
-def ingest():
+def load_hints(path):
+    """Map original image filename -> short hint text, from a jsonl (file_name, text) or csv (file, hint)."""
+    out = {}
+    if path.endswith(".jsonl"):
+        for line in open(path, encoding="utf-8"):
+            r = json.loads(line)
+            out[r["file_name"]] = r.get("text", "")
+    else:
+        for r in csv.DictReader(open(path, encoding="utf-8-sig", newline="")):
+            out[r["file"]] = r.get("hint", "")
+    return {k: " ".join(v.split())[:400] for k, v in out.items() if v and v.strip()}
+
+
+def ingest(hints_path=None):
+    hints = load_hints(hints_path) if hints_path else {}
     new = images(INBOX)
     if not new:
         sys.exit(f"Nothing in {INBOX}. Drop new images there first.")
@@ -85,6 +101,7 @@ def ingest():
     existing.update({f"_rejected/{f}": sig(os.path.join(REJECTED, f)) for f in images(REJECTED)})
 
     kept = {}      # unique filename -> signature, for this run
+    origin = {}    # unique filename -> original inbox filename
     skipped = []
     for f in new:
         p = os.path.join(INBOX, f)
@@ -108,6 +125,7 @@ def ingest():
                     i += 1
                 shutil.copy2(p, os.path.join(UNIQUE, name))
                 kept[name] = s
+                origin[name] = f
         # keep every original in _source/, never overwrite one
         dest = os.path.join(SOURCE, f)
         base, ext = os.path.splitext(f)
@@ -129,12 +147,20 @@ def ingest():
     os.makedirs(rundir)
     names = sorted(kept)
     template = open(TEMPLATE, encoding="utf-8").read()
+    hint_rows = [(n, hints[origin[n]]) for n in names if origin.get(n) in hints]
+    if hint_rows:
+        with open(os.path.join(rundir, "hints.csv"), "w", encoding="utf-8", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(["file", "hint"])
+            w.writerows(hint_rows)
+        print(f"Hints: post text for {len(hint_rows)} of {len(names)} shots in _work/{run}/hints.csv")
     batches = [names[i:i + BATCH_SIZE] for i in range(0, len(names), BATCH_SIZE)]
     for n, b in enumerate(batches):
         open(os.path.join(rundir, f"batch-{n:02d}.txt"), "w", encoding="utf-8").write("\n".join(b) + "\n")
         prompt = (template.replace("{{LIBRARY}}", LIB.replace("\\", "/"))
                           .replace("{{BATCH_FILE}}", f"_work/{run}/batch-{n:02d}.txt")
-                          .replace("{{MANIFEST_FILE}}", f"_work/{run}/manifest-{n:02d}.csv"))
+                          .replace("{{MANIFEST_FILE}}", f"_work/{run}/manifest-{n:02d}.csv")
+                          .replace("{{HINTS_FILE}}", f"_work/{run}/hints.csv"))
         open(os.path.join(rundir, f"prompt-{n:02d}.md"), "w", encoding="utf-8").write(prompt)
     print(f"\nRun folder: _work/{run}  ({len(batches)} batch(es) of up to {BATCH_SIZE})")
     print("Next: run one agy per prompt (see references/inspiration-library-plan.md), then:")
@@ -271,7 +297,7 @@ def reject(files):
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "ingest":
-        ingest()
+        ingest(sys.argv[3] if len(sys.argv) > 3 and sys.argv[2] == "--hints" else None)
     elif cmd in ("verify", "merge") and len(sys.argv) > 2:
         (verify if cmd == "verify" else merge)(sys.argv[2])
     elif cmd == "check":
