@@ -8,7 +8,9 @@ and the Google Play metadata policy and screenshot requirements. Note the date y
 
 - **Show the app in use.** Most slides must show real app UI captured from the build (or a faithful
   composite of real screens). No title-card-only sets, no splash screens as the main content, no UI drawn
-  or generated to look like the app.
+  or generated to look like the app. Components rebuilt in code from the app's own source count as real
+  UI when they match it: same labels, colors, shapes and data the app shows. Invented UI never does. Keep a
+  captured screen on some slides as well.
 - **Nothing the app can't do.** Every feature shown or named exists in the build being submitted.
 - **Proof must be real and current:** ratings, review counts, user numbers, awards, press logos, testimonials.
   Keep the source of each in `brief.md`. Generated people are never presented as real users or reviewers.

@@ -77,3 +77,22 @@ Raw files go to `screenshots/<app>/assets/raw/`, processed ones to `screenshots/
 
 Log every asset in `screenshots/<app>/assets/ASSETS.md`: file, prompt used, date, and which slides use it,
 so it can be regenerated or varied later.
+
+## What to generate, what to avoid (lessons from real sets)
+
+- **Environments work best.** Sky, clouds, landscapes, water, textures and soft photographic backgrounds read
+  as real and make a set feel premium. A foreground layer (a cloud bank on black, cut out by luminance:
+  `magick in.png \( +clone -colorspace gray -level 3%,75% \) -alpha off -compose copy-opacity -composite out.png`)
+  lets devices rise out of the scene.
+- **Subjects that read as AI:** glossy generated athletes, chrome versions of the logo, abstract glow ribbons
+  and over-lit 3D renders. Use them small and sparingly, or not at all. Let the app's own components be the
+  hero instead.
+- **Hardware and products** come out looking like famous brands (a "generic smartwatch" looked like an Apple
+  Watch). Check that every product fits the app's platform (an Android app shouldn't show Apple-looking
+  hardware) and resembles no brand. If it does, don't use it.
+- **One environment, many moods in code.** When you need the same world at different times or tints (day,
+  dusk, night), generate one or two strong images. Then derive the rest in code (crop, desaturate, CSS
+  gradients above, filters) instead of generating each one.
+- **Quota:** agy's image model can return `429 RESOURCE_EXHAUSTED` partway through a batch. Check which
+  files were really saved. Build with what you have, deriving the missing ones in code. Tell the user when
+  the quota resets, so the missing images can be generated later.

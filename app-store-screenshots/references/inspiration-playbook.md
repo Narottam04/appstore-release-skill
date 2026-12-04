@@ -66,10 +66,13 @@ When the user names an app they admire, find it in `INDEX.md` (search the app na
 
 6. In the storyboard, every slide names its reference letter (or "own"). A set with no references isn't ready to render.
 
-**Borrow techniques, never designs.** Composition, type scale, caption rhythm, how proof is shown, the
-kind of character, how the device sits: yes. Another app's art, mascot, layout copied wholesale, wording,
-brand colors or logos: never. Two references blended plus the app's own brand should look like nothing in
-the library.
+**Copy the structure, ship an original.**
+- **The study may copy closely:** composition, layout, type scale, caption rhythm, device size and angle,
+  how proof is shown, how components pop out. It's a private draft, built with the app's own UI and brand
+  (SKILL.md step 8).
+- **Never copied, even in the study:** another app's art, photos, mascot, wording, brand colors or logos.
+- **What ships:** the anchor plus a second reference plus the app's own world and components, pushed until
+  it looks like nothing in the library.
 
 ## 3. What the before→after redesigns teach (apply these by default)
 

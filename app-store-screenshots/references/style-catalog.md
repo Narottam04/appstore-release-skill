@@ -10,7 +10,7 @@ Mix one item from each group per set. Keep the same choices across the set, and 
 | `tilted` | Device rotated about 8° | Energy, breaking a monotonous set, a testimonial slide |
 | `two-devices` | Two counter-rotated phones, back one slightly blurred | Before/after, two related screens, multi-platform |
 | `caption-only` | A big statement, no device | Brand opener or closer, an awards slide |
-| *(planned)* `panorama` | One background spanning slides 1 to 3 | A continuous story across the first row |
+| `panorama` *(HTML generator, not render.py yet)* | The whole set built as one wide canvas (slides × width), then sliced. Background, clouds and a tilted device run across slide boundaries | One world across the set; the strongest way to make a set feel designed. See "Device staging" below |
 | *(planned)* `multi-platform` | Phone, tablet and laptop group | "Works everywhere" |
 | *(planned)* `full-bleed` | UI fills the canvas with no frame | Modern minimal sets |
 
@@ -22,6 +22,8 @@ Mix one item from each group per set. Keep the same choices across the set, and 
 | Photographic, blurred | Meadow or aerial photo with `finish: "blur"` | Lifestyle, travel, fitness |
 | Solid brand color | Duolingo green, Headspace orange | Strong brands, playful |
 | Texture | Paper, linen, grain | Journaling, notes |
+| Living environment with depth | A generated sky with a cloud sea, changing from sunrise to night across the set; frosted-glass cards on top; a cut-out cloud bank in front of the devices | Health, sleep, wellness, any "your day" story. Premium without looking AI-made |
+| Flat black or white | Pure black or white, huge type, one accent color, giant numbers | Trackers and pro tools. A clean base to copy, then add depth |
 
 Sources: your own art, public-domain paintings (Met Open Access, Rijksmuseum, Art Institute of Chicago CC0), Unsplash (check its licence), or images generated with agy in one consistent style (see `asset-generation.md`).
 
@@ -52,3 +54,28 @@ iPhone (Dynamic Island), Android (punch-hole), and iPad / tablet are drawn in CS
 3. **Bold brand:** solid brand color, heavy sans caption, `tilted`.
 4. **Proof-led:** pale gradient, testimonial card plus rating, `tilted`.
 5. **Minimal:** off-white solid, small caption, `device-center` with a large loupe.
+
+## Device staging (how strong fitness and health sets place devices)
+
+A straight, centred phone on every slide looks clean but static. Mix these across the set, at most one or
+two straight phones:
+
+- **Tilt:** rotate phones 6° to 16°, alternating direction from slide to slide.
+- **Crop with the edge:** let a big phone bleed off the side or bottom of the slide, so the slide feels
+  larger than its frame.
+- **Span the boundary:** in a panorama, lay one big tilted phone across the line between two slides, half on
+  each. Use it once or twice per set, on slides that belong together (for example "log the workout" →
+  "see the progress"). Keep each slide's caption and key card fully inside its own slide.
+- **Pop components out:** glass cards and chips rebuilt from the app's components float in front of the
+  phone, overlapping its edge, slightly rotated (−4° to 4°), larger than they are on screen.
+- **Rise out of the scenery:** a foreground layer (clouds, water, terrain) covers the bottom of the phone,
+  so the device sits inside the world instead of on top of it.
+- **No device at all:** some slides show only rebuilt components (giant numbers, a hero ring, a chat answer).
+- **Pair devices:** phone plus watch, or two counter-tilted phones, for "works everywhere" or before/after.
+
+Don't use every pattern everywhere. A full panorama is one structure, not the default: offer it next to a
+mixed set (see "Set structures" in SKILL.md step 8), and choose each slide's placement from what that slide
+says.
+
+Check each slide on its own after slicing: in the store it's often seen alone. Captions and proof cards must
+never be split by a boundary; only devices, scenery and decoration cross it.
