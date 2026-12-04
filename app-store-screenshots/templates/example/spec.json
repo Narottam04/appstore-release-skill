@@ -1,0 +1,81 @@
+{
+  "app": "Sample Planner",
+  "targets": [
+    "iphone-6.9",
+    "play-phone"
+  ],
+  "global": {
+    "accent": "#2459E0",
+    "ink": "#14161F",
+    "font": "'Newsreader', Georgia, serif",
+    "background": {
+      "type": "gradient",
+      "value": "linear-gradient(180deg,#E9E6FF 0%,#FFF3EA 100%)"
+    }
+  },
+  "slides": [
+    {
+      "id": "hero",
+      "layout": "device-bottom",
+      "caption": "Plan a **calm** day\nin two minutes",
+      "subcaption": "Everything out of your head, a few things on today.",
+      "screenshot": "app_today.png"
+    },
+    {
+      "id": "loupe",
+      "layout": "device-center",
+      "caption": "Every task gets\na ==time==",
+      "screenshot": "app_today.png",
+      "loupe": {
+        "x": 0.86,
+        "y": 0.29,
+        "r": 0.13,
+        "size": 150,
+        "left": 0.55,
+        "top": 0.5
+      }
+    },
+    {
+      "id": "lift",
+      "layout": "device-bottom",
+      "caption": "Dump it all.\nPick a few.",
+      "screenshot": "app_today.png",
+      "lift": {
+        "x": 0.0,
+        "y": 0.66,
+        "w": 1.0,
+        "h": 0.235,
+        "top": 0.56,
+        "width": 0.9
+      }
+    },
+    {
+      "id": "proof",
+      "layout": "tilted",
+      "caption": "Loved by people\nwith **too much** to do",
+      "screenshot": "app_today.png",
+      "testimonial": {
+        "text": "The brain dump is the reason I finally stopped forgetting things.",
+        "author": "Ann S., founder",
+        "stars": 5,
+        "top": 0.78
+      },
+      "background": {
+        "type": "gradient",
+        "value": "linear-gradient(160deg,#FFE9D6,#F3E8FF)",
+        "grain": true
+      }
+    },
+    {
+      "id": "brand",
+      "layout": "caption-only",
+      "caption": "Your week,\nfinally **quiet**.",
+      "caption_size": 52,
+      "subcaption": "Download free \u00b7 7-day trial",
+      "background": {
+        "type": "gradient",
+        "value": "radial-gradient(circle at 30% 20%,#FFFFFF,#DCE6FF 60%,#C9D8FF)"
+      }
+    }
+  ]
+}
