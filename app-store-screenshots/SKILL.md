@@ -111,7 +111,9 @@ Order:
 1. **Hook:** the outcome or feeling, the hero screen, the character, proof if strong.
 2. **Core action:** the aha feature.
 3. **Differentiator:** what competitors can't show.
-4. **Proof:** rating, users, award, press, or a real testimonial.
+4. **Proof:** rating, users, award, press, or a real testimonial. Google Play doesn't allow rankings,
+   awards or testimonials in screenshots. Give this slide a Play variant (for example a trust or privacy
+   slide), and keep the proof for the App Store set.
 5. and on: **Breadth:** other features, platforms, widgets, integrations; optionally a final brand slide.
 
 Apply the before→after lessons by default:
@@ -140,10 +142,25 @@ environments (sky, clouds, landscapes) to generated people and objects: those of
 
 ### 7. Capture the real screens
 
+- **Status bar:** both stores are strict about the top bar (time, signal, battery). Hide it by default:
+  crop it off, or let the UI run to the top. Where one shows, it must be clean: 9:41, full signal, full
+  Wi-Fi and full battery, no carrier, no notifications, no debug labels. Never put an Android status bar
+  in an iPhone set. See "Status bar" in `references/store-compliance.md`.
 - **iOS:** boot the simulator, load demo data, set a clean status bar
-  (`xcrun simctl status_bar booted override --time 9:41 --batteryState charged --batteryLevel 100`),
-  navigate, then `xcrun simctl io booted screenshot out.png`.
-- **Android:** turn on emulator demo mode, then `adb exec-out screencap -p > out.png`.
+  (`xcrun simctl status_bar booted override --time 9:41 --dataNetwork wifi --wifiBars 3 --cellularBars 4 --batteryState charged --batteryLevel 100`),
+  navigate, then `xcrun simctl io booted screenshot out.png`. iPhone sets need iOS captures.
+- **Android:** turn on emulator demo mode with full icons and no notifications, then
+  `adb exec-out screencap -p > out.png`:
+  ```
+  adb shell settings put global sysui_demo_allowed 1
+  adb shell am broadcast -a com.android.systemui.demo -e command enter
+  adb shell am broadcast -a com.android.systemui.demo -e command clock -e hhmm 0941
+  adb shell am broadcast -a com.android.systemui.demo -e command battery -e level 100 -e plugged false
+  adb shell am broadcast -a com.android.systemui.demo -e command network -e wifi show -e level 4
+  adb shell am broadcast -a com.android.systemui.demo -e command network -e mobile show -e level 4 -e datatype none
+  adb shell am broadcast -a com.android.systemui.demo -e command notifications -e visible false
+  ```
+  Turn it off afterwards (`-e command exit`).
 - **Web or desktop:** Playwright screenshots at 2x or 3x.
 - Or import files the user provides. Never modify originals. Keep them in `screenshots/<app>/captures/`.
 
@@ -244,8 +261,15 @@ install): use dummy data, never the user's own data or the app's database.
   over-lit renders read as AI and cheapen the set. Generated *environments* (sky, clouds, landscapes,
   textures) read as real. So do real UI and components rebuilt from the app. If a generated subject
   dominates a slide, replace it with the app's own component, or with a real-looking environment.
-- Run `references/store-compliance.md` (real UI, real proof, Play caption variant without "#1"/"Free"/
-  "Download", store-correct frames, exact sizes) and the checklist in `references/principles.md`.
+- Run `references/store-compliance.md` and the checklist in `references/principles.md`. The compliance
+  file covers:
+  - app in use on more than half the slides;
+  - a clean or hidden status bar;
+  - no prices;
+  - a Play variant without rankings, awards, testimonials, "Free" or calls to action;
+  - store-correct frames: the App Store set frameless or with Apple bezels as is, the Play set with no
+    iPhone frame;
+  - exact sizes.
 - Build a contact sheet of the set for the user.
 
 ### 10. Iterate and remember
@@ -273,7 +297,9 @@ install): use dummy data, never the user's own data or the app's database.
   database. Remove every temporary shim after capture.
 - Fit the brand to the audience: professional audiences get calm and premium, playful ones can go bold.
 - Only real testimonials, ratings, awards and numbers, with sources. No unprovable "#1". No other companies'
-  trademarks unless the app really integrates with them.
+  trademarks unless the app really integrates with them. No prices anywhere.
+- Status bars hidden, or clean (9:41, full icons, no carrier, no notifications). Each store's set shows
+  only its own platform.
 - Copy a reference's structure in a private study, then ship only an original that has moved past it. Never
   use another app's art, photos, mascot, wording, logos or brand colors.
 - Let the user pick from the sheets. Their eye beats the agent's pick.

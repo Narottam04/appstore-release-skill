@@ -73,6 +73,15 @@ two straight phones:
 - **No device at all:** some slides show only rebuilt components (giant numbers, a hero ring, a chat answer).
 - **Pair devices:** phone plus watch, or two counter-tilted phones, for "works everywhere" or before/after.
 
+**Store limits on devices:**
+- Apple's marketing guidelines ask for Apple bezels used "as is": no tilt, crop or shadow, and no drawn
+  or 3D iPhones.
+- Google recommends avoiding device imagery.
+
+The strongest compliant move is therefore often a frameless screen or a rebuilt component. Tilting the
+screen itself (no bezel) is a gray area. Drawn tilted phones are common in both stores but go against
+Apple's guidelines: keep a frameless version of the App Store set ready (`references/store-compliance.md`).
+
 Don't use every pattern everywhere. A full panorama is one structure, not the default: offer it next to a
 mixed set (see "Set structures" in SKILL.md step 8), and choose each slide's placement from what that slide
 says.
