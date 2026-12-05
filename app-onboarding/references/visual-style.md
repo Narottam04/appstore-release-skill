@@ -1,6 +1,10 @@
-# Visual style (the bar to hit)
+# Visual style (optional: only when the user asks for design help)
 
-Look at `assets/examples/` first. Ellie's onboarding style:
+Design is the user's part of this skill. Use this file only when they ask for design direction, and never as a
+template to copy. Screen 1 is the one place the skill insists on quality: it must feel premium (see
+`first-screen-variations.md`).
+
+Look at `assets/examples/` first. Ellie's onboarding style, as one reference:
 
 - **Layout:** a thin progress bar at the top with back on the left. A small mascot or icon above the headline. A large serif headline, top-left aligned. A gray sub-line. Content below. A full-width primary pill button pinned to the bottom. "Skip" as a text link under it on optional steps.
 - **Typography:** serif display for headlines (for example Tiempos, Newsreader, Fraunces or Source Serif), with the system sans for body and controls. Headline 26 to 32 pt, body 15 to 17 pt.

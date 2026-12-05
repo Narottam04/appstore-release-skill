@@ -17,10 +17,61 @@ The user's expectations are set by everything they see before the first screen:
 Onboarding continues the story these set. Fix them together.
 
 ## What good onboarding does
-- **It doesn't list features.** A screen-after-screen feature tour ("connect your calendar, email forwarding, templates...") is the classic beginner mistake.
-- **It builds belief and motivation.** The user should come out fired up to succeed with the product. Health and wellness apps do this best, so study them.
-- **It gets the first action done** in a way that doesn't overwhelm.
-- **It ends in a populated app** that already looks like it's meant for them.
+- **It opens with a wow that keeps the promise.**
+  - Screen 1 makes the app feel premium and confirms what the user came for.
+  - It is the costliest screen: 10.2% of sessions end there.
+- **It builds belief before effort.**
+  - Screen 2 shows what the app does and why it works, so the user comes out fired up to succeed.
+  - Health and wellness apps do this best, so study them.
+- **It doesn't tour features.**
+  - A screen-after-screen feature list ("connect your calendar, email forwarding, templates...") is the
+    classic beginner mistake.
+  - Exception: tool apps may show 2–3 outcome cards.
+- **It gets the first action done, or builds the plan from honest questions,** without overwhelming the user.
+- **It carries the user's answers all the way to the paywall**, then ends in a populated app that already looks
+  meant for them.
+
+## What the data says (Adapty, State of Onboarding 2026)
+Full numbers and caveats are in `benchmarks.md`.
+- **Finishing predicts paying.**
+  - Finishers start trials at 14× the rate of users who leave.
+  - Almost nobody who leaves early ever sees a paywall.
+- **Each genre sells a different promise.** Health & Fitness and Education sell the plan, Photo & Video sells
+  the result, Utilities sells the tool. That's why the body of the flow comes from `genre-playbook.md`.
+- **Let the product set the length.**
+  - Long, question-led flows complete less and start fewer trials.
+  - But their trials convert better (about 30% against 19.7%), cancel less on day one, and earn the most per
+    open.
+- **Personalization rarely reaches the paywall.**
+  - 52% of top apps personalize the onboarding, but only 9% of paywalls use the user's name, goal or date.
+  - Only 1 in 5 apps saves the answers at all.
+- **Judge by revenue, not completion.** The categories that complete least sell most.
+- **Most apps never test.** Most tests that do run are too small to find a winner on paid conversion.
+
+## Principles from Antonio Ferrara's guide (2024)
+From "The Ultimate Guide to Onboarding in B2C Subscription-Based Apps". Only the free part was read; the
+case studies are for subscribers.
+- **Aim for the aha moment, not speed.** The goal is activation, not getting users through as fast as
+  possible.
+- **Increase value:**
+  - deliver an immediate reward, or show benefits arriving soon when the real result takes weeks (Noom,
+    Headspace);
+  - make claims trustworthy with social proof and research;
+  - customize to the user;
+  - let them build their own version, because the IKEA effect creates attachment.
+- **Reduce cognitive friction:**
+  - split long flows into chunks with clear progress;
+  - start with low-friction questions;
+  - use visuals instead of heavy text.
+- **Build a mental model:**
+  - shift wrong expectations ("results take time");
+  - show how an estimate was derived;
+  - don't overpromise;
+  - introduce features only as needed.
+- **Mistakes to avoid:**
+  - **Removing friction no matter what.** Motivation peaks during onboarding, so don't offer Skip on a step you
+    want everyone to do.
+  - **Giving information instead of driving action.**
 
 ## Case study: Ellie (daily planner, 2026 rebuild)
 Before: no onboarding at all. Sign-up dropped users onto a blank planner.

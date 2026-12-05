@@ -1,109 +1,243 @@
 ---
 name: app-onboarding
-description: Design, audit or rebuild a mobile or web app's onboarding so new users succeed on day one: belief-first welcome, personalization, a guided first action that fills the app, permissions, paywall and trial. Use when the user asks to create, fix, review or improve onboarding, a first-run experience, day-1 retention, activation, or an empty first screen.
+description: Decide what a mobile or web app's onboarding should show, screen by screen, for high trial and paid conversion. It covers a premium "wow + promise" first screen, a purpose screen that explains what the app does and why it works, then a genre-specific sequence backed by Adapty's State of Onboarding 2026 benchmarks (length, questions, plan screen, permissions, sign-up) and a personalized paywall handoff. Design stays the user's. Use when the user asks to create, plan, fix, review, audit or improve onboarding, a first-run experience, a quiz or plan flow, day-1 retention, activation, an onboarding-to-paywall flow, or an empty first screen.
 ---
 
 # App onboarding
 
-Onboarding's job is not to tour features. It has three jobs, in this order:
+This skill decides **what to show, in what order, and why**, backed by data, for the app's genre. **Design is
+the user's.** The skill produces a content spec per screen and leaves layout, typography, color and art to
+them. The one design requirement: screen 1 must be a "wow, this is a premium app" moment.
 
-1. **Belief.** Get the user in the right mindset: why this app works and why it's for them.
-2. **First win.** Get them to do the core action once, inside onboarding.
-3. **A full first screen.** Land them in an app that already holds their own data, never a blank screen.
+Onboarding has four jobs, in this order:
 
-Everything else (personalization, permissions, account, paywall) serves those three or gets cut.
+1. **Wow + promise.** Make the app feel premium and confirm what the user came for.
+2. **Purpose.** Show what the app does and why it works, so the user believes before any effort.
+3. **First win or personal plan.** Get the user to do the core action, or to answer the questions that build
+   their plan. Which one depends on the genre.
+4. **A personal handoff.** A paywall that uses their answers, then an app that already holds their data,
+   never a blank screen.
 
-Why this matters: users who succeed on day one are far more likely to still be there at week one. If day-1 drop-off is high, more features and more marketing won't help. That's pouring water faster into a leaking bucket. Fix onboarding first. See `references/philosophy.md` for the full reasoning and the Ellie case study.
+Everything else (permissions, account, extra screens) serves those four or gets cut.
+
+**Why it matters:**
+- Users who finish the onboarding start trials at **14×** the rate of those who leave.
+- Almost nobody sees a paywall without finishing: 94.7% of finishers do, against 1.2% of users who leave.
+- **Screen 1 alone loses 10.2%** of sessions, five times any later screen.
+- Users who succeed on day one are the ones still there at week one.
+
+Numbers are in `references/benchmarks.md`. The reasoning and the Ellie case are in `references/philosophy.md`.
+
+## The shape of every onboarding
+
+| Part | What it shows | Where to read |
+|---|---|---|
+| **Screen 1: Wow + promise** | The one premium moment (a scene, a short animation, the product's own world). The headline confirms the ad or store promise in the user's words. Two buttons: start, and "I already have an account" | `references/first-screen-variations.md` |
+| **Screen 2: Purpose** | One screen: what the app does and why it works, in the form the genre calls for (method, before/after, 3-step demo, content taste). An optional "Learn more" sheet | `references/purpose-screen.md` |
+| **Body** | The genre's sequence: questions → plan, or straight to the first action. Permissions and account where the genre expects them | `references/genre-playbook.md` |
+| **Close** | One paywall, at the end, using their answers. A welcome screen after purchase. Home, already populated | `references/paywall-and-trial.md` |
+
+In Utilities and other short tool apps, screens 1 and 2 may merge into one.
 
 ## Workflow
 
-Work through these phases in order. After each phase, show the user what you decided and wait for a yes before moving on. Save decisions to `onboarding-spec.md` in the project root, using the template in `templates/onboarding-spec.md`, so the work can resume across sessions.
+Work through the phases in order. After each phase, show the user what you decided and wait for a yes. Save
+decisions to `onboarding-spec.md` in the project root, using `templates/onboarding-spec.md`, so the work can
+resume across sessions.
 
 ### Phase 0: Recall
-If `onboarding-spec.md` exists, read it, summarize where things stand, and continue from the first unfinished phase.
+If `onboarding-spec.md` exists, read it, summarize where things stand, and continue from the first unfinished
+phase.
 
 ### Phase 1: Discover (read the code, ask only for what's missing)
-- Read README, CLAUDE.md, store listing text, landing page copy, existing onboarding, auth and paywall code, and analytics events.
-- Write down:
-  - what the app does, in one sentence
-  - who it's for (check analytics or ask: professionals, students, parents...)
-  - platform and framework
-  - business model (free, trial, subscription)
-- **Define the activation event:** the single action that means "this user got it". For Ellie it's "planned their first day". It must be something the user can do inside onboarding.
-- **Define the success day:** what a successful first day looks like.
-- If analytics exist, find where users drop off: day-1 retention, the onboarding funnel, and how much the free tier is actually used. Let data choose the priority, not your feature wishlist.
+Read the README, CLAUDE.md, store listing and screenshots, landing page, ad creatives if any, existing
+onboarding, auth and paywall code, and analytics events. Then write down:
 
-### Phase 2: The method and the belief
-- Find the *why it works* idea behind the app. Usually it's a psychology principle, a method, or a clear before-and-after. Examples: the Zeigarnik effect for a planner, habit stacking for a habit app, progressive overload for fitness. Use `references/belief-principles.md` to pick one.
-- Write the transformation: "Before: ___. After: ___."
-- Write the welcome headline in the user's own words. A good pattern: "A [category] for people who say '[their exact frustration]'".
+- **What it is:**
+  - what the app does, in one sentence;
+  - who it's for (check analytics or ask);
+  - platform and framework.
+- **Category:** the primary App Store category and the genre row in `genre-playbook.md`. Mark it as an
+  estimate when the genre has no data.
+- **Does the product adapt to the user?** If it builds a plan, path, feed or budget from answers, the flow
+  runs longer with questions. If not, it stays short.
+- **The promise:** what the store screenshots, the top ads and the search keywords promise. Screen 1 must
+  confirm it.
+- **Traffic and regions:**
+  - share of ad traffic vs organic, and the main ad networks;
+  - top countries.
 
-### Phase 3: Blueprint
-Choose the shape:
-- **Consumer or mobile app:** a linear full-screen sequence (the default).
-- **Desk SaaS:** drop the user into the real product with a checklist beside it, and at most one personalization screen.
+  These change completion and the paywall offer (`benchmarks.md` sections 2 and 9).
+- **Business:**
+  - model and price;
+  - current plans and trial (weekly, monthly, annual; card-required or not);
+  - the goal: revenue, user growth or user research. The goal changes how much the flow asks.
+- **Activation:**
+  - **the activation event:** the single action that means "this user got it". It must be doable inside
+    onboarding or right after the plan screen;
+  - **the success day:** what a successful first day looks like.
+- **Baseline:** if analytics exist, find completion, drop-off per screen, trial starts per open, paid per open
+  and day-one cancellations. Compare them with the category in `benchmarks.md`.
 
-Then lay out the screen sequence using the screen library in `references/screen-library.md`. Default consumer sequence:
+### Phase 2: The opening pair
+- **Screen 1:**
+  - Write the headline in the user's own words. It must confirm the promise found in Phase 1.
+  - Propose **3 wow concepts** for the user to choose from or design: scene, motion, focal object. Rules and
+    concepts by genre are in `first-screen-variations.md`.
+  - If store screenshots exist (see the `app-store-screenshots` skill), the wow concept should continue their
+    world, so the ad, the store page and screen 1 tell one story.
+- **Screen 2:**
+  - Pick the purpose form from the table in `purpose-screen.md`.
+  - Write the transformation: "Before: ___. After: ___."
+  - Pick one honest principle, proof or demo. Never invent science.
 
-1. **Welcome / hero:** a premium first screen. See `references/first-screen-variations.md`.
-2. **Belief:** "Backed by [principle]", social proof, and an optional "Learn more" sheet.
-3. **Identity:** "What best describes you?" (role), which tailors examples later.
-4. **Pain:** "What's going on right now?" (multi-select feelings or problems).
-5. **Guided first action:** 1 to 4 tiny screens that make the user do the core action (see the rules below).
-6. **Payoff:** "Your [thing] is ready", showing their own data.
-7. **Permissions:** primed, only for what's needed next.
-8. **Account:** after value, so it feels like saving their work.
-9. **Paywall / trial:** see `references/paywall-and-trial.md`.
-10. **Home:** already populated.
+### Phase 3: Blueprint (the body, from the genre)
+- Start from the category's sequence in `genre-playbook.md`.
+- Adjust it to the activation event:
+  - add the screens it needs;
+  - cut every screen whose data is never used later.
+- **Length:** let the product set it. Use the category median as a reference, not a target. If the flow is
+  longer than the median, every extra screen must add data the plan, home or paywall shows.
+- **Long flows (9 or more screens):** split them into named sections ("Your goal · Your week · Your plan")
+  with visible progress. This is where long flows lose users.
+- Write one "why" line per screen, with the number that justifies it.
 
-Cut any screen that doesn't move the user toward the activation event. Aim for 6 to 12 screens, each answerable in about 5 seconds.
+### Phase 4: Screen content (the spec the user designs from)
+For every screen, write:
+- purpose;
+- headline and sub, in the user's voice;
+- options or inputs;
+- Ideas chips, if there are inputs;
+- primary button label;
+- back and skip behavior;
+- **the data it stores** and **where that data is used later**.
 
-### Phase 4: Screen content
-For every screen, write: headline, subtext, options or inputs, a placeholder "Ideas" list, the primary button label, skip/back behavior, what data is stored, and where that data is used later. Use real, specific copy in the user's voice. Never use lorem ipsum.
+Build the **answer map** (answer → saved variable → where it's used): plan screen, home, paywall headline, plan
+card, offer, first notification.
 
-### Phase 5: Design
-Match the app's design system. Follow the visual rules in `references/visual-style.md`. Look at the reference images in `assets/examples/` before designing. They show the bar to hit.
+Use real copy. Never lorem ipsum. Screen types and copy formulas are in `references/screen-library.md`.
 
-### Phase 6: Build
-- Implement using the guidance in `references/implementation.md`: state machine, persistence, analytics events, A/B flags.
-- Write the onboarding data into the real app stores (today list, brain dump, profile) so home is populated.
-- Instrument every step with analytics.
+### Phase 5: Paywall handoff
+Set the paywall from `references/paywall-and-trial.md`:
+- placed at the end;
+- headline and plan card use their answers (goal, name, target date);
+- the plan and trial default for the genre;
+- price display and discount by genre norm;
+- the offer by traffic source if ads matter;
+- a welcome screen after purchase.
 
-### Phase 7: Audit and iterate
-Run `references/audit-checklist.md` on the built flow. Ship it, read the funnel after about 1 to 2 weeks, and change one screen at a time. Onboarding is never finished.
+### Phase 6: Design handoff
+Give the user the spec (Phases 2–5) and the 3 screen-1 concepts. They own the design. If they ask for design
+help, `references/visual-style.md` and the images in `assets/examples/` show the Ellie bar. Use them as
+reference, not as a template.
 
-## Rules for the guided first action (the most important part)
+### Phase 7: Build (only when asked)
+Use `references/implementation.md`:
+- config-driven steps;
+- state persisted after every step;
+- answers saved as user attributes the paywall can read;
+- onboarding data written into the real app stores, so home is populated;
+- analytics on every step;
+- remote flags for tests.
 
-- **Never show a blank "list everything" box.** People freeze and churn. Ask for **one** thing: "What's the one thing you need to get done today?"
-- **Then quietly offer more:** after the first entry, show an optional "Anything else?" field. Many users will keep typing.
-- **Use a second prompt to pull out deeper data**, for example "Anything you've been putting off?" This fills a secondary area of the app (Ellie's brain dump).
-- **Offer tappable "Ideas" chips under every input,** tailored to the role picked earlier, so nobody stares at an empty field.
-- **Adapt to context:** after about 5 PM, offer "Plan tomorrow" or "Plan today" instead of assuming today.
-- **Show the payoff immediately:** "Tomorrow is ready", with their items laid out in the real UI.
-- **Make every answer feed the app.** If a question's answer is never used, delete the question.
+### Phase 8: Measure, audit and test
+- **Metrics:** judge the flow by **revenue per open** and **paid conversion per open**. Also track trial starts
+  per open, trial-to-paid, day-one cancellations, and completion and drop-off per screen.
+  - Completion alone misleads: the categories that complete least sell most.
+- **Benchmarks:** compare with the category, not the overall median, and read country numbers in context.
+- **Audit:** run `references/audit-checklist.md` on a built flow.
+- **Testing:**
+  - Plan one test at a time, the genre's suggested first test or the weakest benchmark.
+  - Test fewer variations, run them long enough for paid conversions, and test the onboarding and the paywall
+    together.
+  - Only 1 in 6 tests finds a clear winner on paid conversion. A "no winner" usually means not enough data yet.
+
+## Rules for the opening pair
+- **Screen 1:**
+  - The headline and both buttons are visible from the first frame. Any animation plays around them, settles
+    in 1–2 seconds, never blocks a tap, and respects Reduce Motion.
+  - The asset ships in the app bundle and loads offline, instantly.
+  - The headline confirms the promise that brought the user: the ad, the store screenshots, the search intent.
+    A beautiful screen that promises something else loses the 10.2%.
+- **Screen 2 is one screen.** Depth goes into an optional "Learn more" sheet, not extra screens.
+- Use real testimonials, real counts and real science, or none. No invented statistics, no fake principles.
+
+## Rules for the guided first action
+Use these in genres that do the core action inside onboarding: Productivity, Photo & Video, Utilities,
+Lifestyle, and Education's first lesson.
+
+- **Never show a blank "list everything" box.** Ask for **one** thing: "What's the one thing you need to get
+  done today?"
+- **Then quietly offer more:** after the first entry, show an optional "Anything else?" field.
+- **A second prompt pulls out a different data type**, for example "Anything you've been putting off?"
+- **Tappable "Ideas" chips under every input,** tailored to earlier answers.
+- **Adapt to context:** time of day, weekday or weekend.
+- **Show the payoff immediately**, in the real UI, holding their items.
+- **If an answer is never used, delete the question.**
+
+## Rules for questions and plans
+Use these in Health & Fitness, Education, Lifestyle, and plan-building apps in any genre.
+
+- Ask only what the plan, the feed or the paywall uses. Each answer must be visible again within 1–2 screens:
+  "Because you said…".
+- Every question needs a payoff: a plan-building screen, a playback screen or a plan that changes. A third of
+  quiz apps miss this, so users answer and see nothing change.
+- On the plan screen, **show how the plan was derived** from their answers, and give honest timelines. Correct
+  wrong expectations ("results take a few weeks") instead of overpromising.
+- "Building your plan" runs 2–3 seconds and shows real steps. Never fake a long wait.
 
 ## Hard rules
-- One primary action per screen. Make progress visible and honest. Always offer back, and offer skip on optional steps.
-- Show the payoff of any preference within 1 to 2 screens.
-- Ask for a permission only right before it's needed, after a priming screen, and handle denial gracefully.
-- Put the account step after the user has created something. Offer Sign in with Apple on iOS if you offer other social logins.
-- The paywall shows price, period, trial terms, Restore, Terms and Privacy, plus a visible close button where store rules require it.
-- Resume where the user left off if the app is killed. Show onboarding once per install, and let it be replayed from Settings.
-- Returning users who sign in skip onboarding and land in their data.
+- **Each screen:**
+  - one primary action;
+  - honest, visible progress;
+  - back always works.
+- **Skip:** offer it only on steps you'd accept the user never doing. Motivation is highest during onboarding;
+  don't remove useful friction for its own sake.
+- **Permissions:** ask right before they're needed, after a priming screen, and handle denial gracefully.
+- **Account:**
+  - where the genre expects it, after the user has created something ("Save your plan");
+  - offer Sign in with Apple on iOS if you offer other social logins.
+- **Paywall:**
+  - **one paywall, at the end of the onboarding;**
+  - it shows price, period, trial terms, Restore, Terms and Privacy, and a visible close button where store
+    rules require it.
+- **After purchase:** a short welcome screen, then a populated home. Never a blank screen.
+- **Rating:** ask only after a real moment of value, with the native prompt. Never on screens 1–3.
+- **Resume and returning users:**
+  - resume where the user left off if the app is killed;
+  - show onboarding once per install, and let it be replayed from Settings;
+  - returning users who sign in skip onboarding and land in their data.
+- **Data honesty:** quote benchmarks with their source and caveats. Say "top apps do X" for pattern data and
+  "flows like this convert/earn X" only for outcome data.
 
 ## Outputs
-- `onboarding-spec.md` (decisions, sequence, copy, events)
-- Screen code in the project's framework
-- An analytics event list and a funnel definition
-- An audit report when you're reviewing an existing flow
+- `onboarding-spec.md`:
+  - discovery;
+  - opening pair;
+  - blueprint with a "why" per screen;
+  - screen content;
+  - answer map;
+  - paywall setup;
+  - metrics and the first test.
+- 3 screen-1 concepts for the user to design.
+- Screen code in the project's framework, only when asked.
+- An analytics event list and a funnel definition.
+- An audit report with benchmark comparisons, when reviewing an existing flow.
 
 ## References
-- `references/philosophy.md`: why onboarding matters more than features, and the Ellie case study
-- `references/first-screen-variations.md`: the premium welcome screen and 8 variations
-- `references/screen-library.md`: every screen type with copy formulas
-- `references/belief-principles.md`: psychology principles by app category
-- `references/paywall-and-trial.md`: pricing, free tier, card-required trials, reminders, discounts
-- `references/visual-style.md`: the visual bar
-- `references/implementation.md`: SwiftUI, React Native/Expo and Flutter structure, state and analytics
-- `references/audit-checklist.md`: a scored review
-- `assets/examples/`: reference images (Ellie's 2026 onboarding)
+- `references/benchmarks.md`: every number (funnel, completion, drop-off, length, revenue, elements by
+  category, plans and trials, traffic, testing), with source and caveats.
+- `references/genre-playbook.md`: what to show after the opening pair, per category, with paywall defaults
+  and first tests.
+- `references/first-screen-variations.md`: screen 1, wow + promise. Rules, concepts by genre, the Ellie
+  example.
+- `references/purpose-screen.md`: screen 2. Purpose forms by genre, principles for plan apps, the method sheet.
+- `references/screen-library.md`: every screen type, with when to use it, copy formulas and the data it stores.
+- `references/paywall-and-trial.md`: placement, personalization, plan and trial defaults by genre, regions,
+  the Ellie pricing lessons.
+- `references/philosophy.md`: why onboarding beats features; the Ellie case; principles from Antonio
+  Ferrara's guide.
+- `references/implementation.md`: state, persistence, user attributes, analytics, tests.
+- `references/audit-checklist.md`: a scored review.
+- `references/visual-style.md`: optional, only when the user asks for design help.
+- `assets/examples/`: Ellie's 2026 onboarding, the quality bar for screen 1 and the purpose screen.
